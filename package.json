@@ -1,0 +1,14 @@
+{
+  "name": "bloodconnect-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BloodConnect - Real-Time Location-Based Emergency Blood Donor and Receiver Connection System",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "seed": "npm --prefix backend run seed",
+    "test:backend": "npm --prefix backend test",
+    "build:frontend": "npm --prefix frontend run build"
+  }
+}
