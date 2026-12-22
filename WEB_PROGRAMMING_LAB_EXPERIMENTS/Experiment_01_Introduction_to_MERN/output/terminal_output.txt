@@ -1,0 +1,42 @@
+=== Experiment 01: Introduction to MERN Stack ===
+Terminal 1: cd backend && npm run dev (http://localhost:5001)
+Terminal 2: cd frontend && npm run dev (http://localhost:5181)
+
+--- Backend Logs ---
+getPath: MongoMemoryServer: Possible version conflict
+  SystemBinary version: "8.2.6"
+  Requested version:    "7.0.24"
+
+  Using SystemBinary!
+[MongoDB] Connected (In-Memory MongoDB): test
+[Express] Server running at http://localhost:5001
+
+--- GET /api/health ---
+{"success":true,"status":"OK","databaseState":"Connected","timestamp":"2026-12-15T17:03:55.340Z"}
+
+--- GET /api/message ---
+{"success":true,"data":{"id":"6b2172fb26632a07573c7ad4","title":"BloodConnect MERN Lab - Experiment 01","message":"Hello from Express.js & MongoDB! Your MERN Stack application is connected.","stack":["MongoDB","Express.js","React.js","Node.js"],"database":"test","serverTime":"2026-12-15T17:03:55.391Z"}}
+
+--- Browser Rendered Text ---
+Experiment 01 • MERN Stack
+Introduction to MERN Stack
+
+Demonstrating MongoDB, Express.js, React.js, and Node.js working together in an independent BloodConnect lab application.
+
+BloodConnect MERN Lab - Experiment 01
+
+Hello from Express.js & MongoDB! Your MERN Stack application is connected.
+
+MongoDB Status: Connected (DB: test)
+Backend API: http://localhost:5001/api/message
+Server Timestamp: 12/15/2026, 10:33:57 PM
+MERN Stack Architecture
+MongoDB
+NoSQL Document Database
+Express.js
+Backend REST API Framework
+React.js
+Frontend User Interface
+Node.js
+JavaScript Server Runtime
+Refresh Message from Backend

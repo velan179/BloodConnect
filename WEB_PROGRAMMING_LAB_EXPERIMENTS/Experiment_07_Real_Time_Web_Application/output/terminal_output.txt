@@ -1,0 +1,42 @@
+=== Experiment 07: Real-Time Web Application using WebSockets (Socket.IO) ===
+Terminal 1: cd backend && npm run dev (http://localhost:5007)
+Terminal 2: cd frontend && npm run dev (http://localhost:5187)
+Terminal 3: cd backend && npm run test:socket
+
+--- Multi-Client Socket.IO Verification ---
+=== Experiment 07: Multi-Client Socket.IO Verification ===
+
+Client A connected (id: vgMEUj-YXWCZUK5IAAAA)
+Client B connected (id: 5D00TNh47V1778g-AAAB)
+
+Messages received in real time by Client A: 4
+  [A] System: Donor_Arjun joined the BloodConnect Emergency Coordination Room.
+  [A] System: Hospital_Apollo joined the BloodConnect Emergency Coordination Room.
+  [A] Hospital_Apollo: Urgent O+ blood needed at Apollo Ward 3.
+  [A] Donor_Arjun: I am O+ and 3 km away. Coming now!
+
+Messages received in real time by Client B: 4
+  [B] System: Donor_Arjun joined the BloodConnect Emergency Coordination Room.
+  [B] System: Hospital_Apollo joined the BloodConnect Emergency Coordination Room.
+  [B] Hospital_Apollo: Urgent O+ blood needed at Apollo Ward 3.
+  [B] Donor_Arjun: I am O+ and 3 km away. Coming now!
+
+--- Live Browser Chat State ---
+Experiment 07 • Socket.IO Real-Time Chat
+BloodConnect Live Coordination Chat
+Connected • Active Clients: 2
+Donor_Arjun joined the BloodConnect Emergency Coordination Room.
+Hospital_Apollo joined the BloodConnect Emergency Coordination Room.
+Hospital_Apollo • 10:35:04 PM
+Urgent O+ blood needed at Apollo Ward 3.
+Donor_Arjun • 10:35:04 PM
+I am O+ and 3 km away. Coming now!
+Donor_Arjun left the chat room.
+Hospital_Apollo left the chat room.
+Hospital_Coordinator joined the BloodConnect Emergency Coordination Room.
+Donor_Priya joined the BloodConnect Emergency Coordination Room.
+Hospital_Coordinator • 10:35:09 PM
+Need 1 unit A+ blood at Apollo ICU.
+Donor_Priya • 10:35:09 PM
+I am A+ and arriving in 15 mins!
+Send

@@ -1,0 +1,75 @@
+=== Experiment 04: User Authentication with JWT ===
+Commands Executed:
+  Terminal 1: npm run dev
+  Terminal 2: npm run test:auth
+
+--- Server Console Output ---
+getPath: MongoMemoryServer: Possible version conflict
+  SystemBinary version: "8.2.6"
+  Requested version:    "7.0.24"
+
+  Using SystemBinary!
+[MongoDB] Connected (In-Memory MongoDB): test
+[Express] JWT Auth Server running at http://localhost:5004
+
+--- JWT Authentication Test Output (node scripts/testAuth.js) ---
+=== Experiment 04: JWT Authentication Verification ===
+
+1. POST /api/auth/register (Valid) -> Status 201
+{
+  "success": true,
+  "message": "User registered successfully",
+  "token": "<JWT_TOKEN_GENERATED>",
+  "user": {
+    "id": "6b2172a89a83ab20d74ff53f",
+    "name": "Sneha Reddy",
+    "email": "sneha.donor@example.com",
+    "role": "donor",
+    "bloodGroup": "A+"
+  }
+}
+
+2. POST /api/auth/login (Wrong Password) -> Status 401
+{
+  "success": false,
+  "message": "Invalid email or password."
+}
+
+3. POST /api/auth/login (Valid Credentials) -> Status 200
+{
+  "success": true,
+  "message": "Login successful",
+  "token": "<JWT_TOKEN_RETURNED>",
+  "user": {
+    "id": "6b2172a89a83ab20d74ff53f",
+    "name": "Sneha Reddy",
+    "email": "sneha.donor@example.com",
+    "role": "donor",
+    "bloodGroup": "A+"
+  }
+}
+
+4. GET /api/auth/profile (No Token) -> Status 401
+{
+  "success": false,
+  "message": "Access denied. Missing Bearer token."
+}
+
+5. GET /api/auth/profile (With Valid JWT) -> Status 200
+{
+  "success": true,
+  "message": "Protected profile accessed successfully",
+  "user": {
+    "id": "6b2172a89a83ab20d74ff53f",
+    "name": "Sneha Reddy",
+    "email": "sneha.donor@example.com",
+    "role": "donor",
+    "bloodGroup": "A+"
+  }
+}
+
+6. GET /api/auth/admin-panel (Donor Role) -> Status 403
+{
+  "success": false,
+  "message": "Forbidden: Requires role (admin)"
+}

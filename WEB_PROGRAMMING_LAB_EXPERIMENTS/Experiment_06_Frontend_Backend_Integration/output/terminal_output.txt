@@ -1,0 +1,56 @@
+=== Experiment 06: Connecting Frontend with Backend ===
+Terminal 1: cd backend && npm run dev (http://localhost:5006)
+Terminal 2: cd frontend && npm run dev (http://localhost:5186)
+
+--- Backend Logs ---
+getPath: MongoMemoryServer: Possible version conflict
+  SystemBinary version: "8.2.6"
+  Requested version:    "7.0.24"
+
+  Using SystemBinary!
+[MongoDB] Connected (In-Memory MongoDB): test
+[Express] Exp 06 Backend running at http://localhost:5006
+
+--- GET /api/requests After Form Submit ---
+{"success":true,"data":[{"_id":"6b2173287cd92d40b9cf7e00","patientName":"Suresh Babu","hospitalName":"Kauvery Hospital, Chennai","bloodGroup":"O+","unitsRequired":2,"urgency":"Urgent","createdAt":"2026-12-15T17:04:40.418Z","updatedAt":"2026-12-15T17:04:40.418Z","__v":0},{"_id":"6b2173237cd92d40b9cf7dfa","patientName":"Divya Sharma","hospitalName":"PSG Hospitals, Coimbatore","bloodGroup":"A+","unitsRequired":1,"urgency":"Urgent","createdAt":"2026-12-15T17:04:35.687Z","updatedAt":"2026-12-15T17:04:35.687Z","__v":0},{"_id":"6b2173237cd92d40b9cf7df9","patientName":"Ramesh Iyer","hospitalName":"Apollo Speciality Hospital, Chennai","bloodGroup":"O-","unitsRequired":2,"urgency":"Critical","createdAt":"2026-12-15T17:04:35.686Z","updatedAt":"2026-12-15T17:04:35.686Z","__v":0}]}
+
+--- Browser Rendered Text ---
+Experiment 06 • Full-Stack Axios + Express
+Submit Blood Request
+
+Submits React form data via Axios to Express API and saves it in MongoDB.
+
+Blood request saved to MongoDB successfully
+Patient Name
+Hospital Name
+Blood Group
+O+
+O-
+A+
+A-
+B+
+B-
+AB+
+AB-
+Units Required
+Urgency Level
+Normal
+Urgent
+Critical
+Submit to MongoDB
+Live MongoDB Blood Requests (3)
+
+Dynamically retrieved from Express API (GET /api/requests).
+
+Suresh Babu
+O+
+Hospital: Kauvery Hospital, Chennai
+Units: 2 • Urgency: Urgent
+Divya Sharma
+A+
+Hospital: PSG Hospitals, Coimbatore
+Units: 1 • Urgency: Urgent
+Ramesh Iyer
+O-
+Hospital: Apollo Speciality Hospital, Chennai
+Units: 2 • Urgency: Critical

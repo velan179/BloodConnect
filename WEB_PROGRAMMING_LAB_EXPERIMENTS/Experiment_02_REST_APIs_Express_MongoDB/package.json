@@ -1,0 +1,19 @@
+{
+  "name": "exp02-rest-apis-express-mongodb",
+  "version": "1.0.0",
+  "description": "Experiment 02 - Building REST APIs with Express.js & MongoDB (CRUD Operations)",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test:api": "node scripts/testCrud.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongodb-memory-server": "^10.1.4",
+    "mongoose": "^8.10.0"
+  }
+}

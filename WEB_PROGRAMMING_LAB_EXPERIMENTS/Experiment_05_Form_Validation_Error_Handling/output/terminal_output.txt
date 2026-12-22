@@ -1,0 +1,83 @@
+=== Experiment 05: Form Validation & Error Handling in React ===
+Commands: npm run dev (http://localhost:5185) | npm run build
+
+--- Vite Build Output ---
+[36mvite v6.4.6 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 27 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m  0.44 kB[22m[1m[22m[2m │ gzip:  0.30 kB[22m
+[2mdist/[22m[35massets/index-C_5X4x9q.css  [39m[1m[2m  1.58 kB[22m[1m[22m[2m │ gzip:  0.64 kB[22m
+[2mdist/[22m[36massets/index-CvDRmEO-.js   [39m[1m[2m149.72 kB[22m[1m[22m[2m │ gzip: 47.80 kB[22m
+[32m✓ built in 991ms[39m
+
+--- Validation Error State ---
+Experiment 05 • React Form Validation
+Form Validation & Error Handling
+
+Client-side validation for required fields, email format, phone digits, and password rules.
+
+Registration Form
+Login Form
+Please fix 6 validation error(s) below.
+Full Name *
+
+Full name is required.
+
+Email Address *
+
+Email address is required.
+
+Phone Number (10 digits) *
+
+Phone number is required.
+
+Blood Group *
+-- Select Blood Group --
+O+
+O-
+A+
+A-
+B+
+B-
+AB+
+AB-
+
+Please select a blood group.
+
+Password *
+
+Password is required.
+
+Confirm Password *
+
+Confirm password is required.
+
+Validate & Register
+
+--- Validation Success State ---
+Experiment 05 • React Form Validation
+Form Validation & Error Handling
+
+Client-side validation for required fields, email format, phone digits, and password rules.
+
+Registration Form
+Login Form
+Registration validated! Donor "Arjun Kumar" (O+) is ready to register.
+Full Name *
+Email Address *
+Phone Number (10 digits) *
+Blood Group *
+-- Select Blood Group --
+O+
+O-
+A+
+A-
+B+
+B-
+AB+
+AB-
+Password *
+Confirm Password *
+Validate & Register

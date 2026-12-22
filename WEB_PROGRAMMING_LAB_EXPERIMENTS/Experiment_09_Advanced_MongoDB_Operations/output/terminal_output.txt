@@ -1,0 +1,62 @@
+=== Experiment 09: Advanced Data Operations with MongoDB ===
+Terminal 1: cd backend && npm run dev (http://localhost:5009)
+Terminal 2: cd frontend && npm run dev (http://localhost:5189)
+
+--- GET /api/donors/analytics (Aggregation Pipeline) ---
+{"success":true,"data":[{"bloodGroup":"O+","donorCount":3,"availableCount":3,"totalDonations":22,"avgDonations":7.3},{"bloodGroup":"A+","donorCount":2,"availableCount":2,"totalDonations":5,"avgDonations":2.5},{"bloodGroup":"A-","donorCount":1,"availableCount":0,"totalDonations":3,"avgDonations":3},{"bloodGroup":"AB+","donorCount":1,"availableCount":1,"totalDonations":2,"avgDonations":2},{"bloodGroup":"B+","donorCount":1,"availableCount":0,"totalDonations":8,"avgDonations":8},{"bloodGroup":"B-","donorCount":1,"availableCount":1,"totalDonations":4,"avgDonations":4},{"bloodGroup":"O-","donorCount":1,"availableCount":1,"totalDonations":5,"avgDonations":5}]}
+
+--- GET /api/donors?page=1&limit=5 (Pagination) ---
+{"success":true,"data":[{"_id":"6b21735b04462c69c47e962d","name":"Nithya Devi","bloodGroup":"O+","city":"Madurai","donationsCount":9,"available":true,"__v":0,"createdAt":"2026-12-15T17:05:31.182Z","updatedAt":"2026-12-15T17:05:31.182Z"},{"_id":"6b21735b04462c69c47e9627","name":"Karthik Rajan","bloodGroup":"B+","city":"Madurai","donationsCount":8,"available":false,"__v":0,"createdAt":"2026-12-15T17:05:31.181Z","updatedAt":"2026-12-15T17:05:31.181Z"},{"_id":"6b21735b04462c69c47e962a","name":"Ananya Verma","bloodGroup":"O+","city":"Chennai","donationsCount":7,"available":true,"__v":0,"createdAt":"2026-12-15T17:05:31.182Z","updatedAt":"2026-12-15T17:05:31.182Z"},{"_id":"6b21735b04462c69c47e9625","name":"Arjun Kumar","bloodGroup":"O+","city":"Chennai","donationsCount":6,"available":true,"__v":0,"createdAt":"2026-12-15T17:05:31.180Z","updatedAt":"2026-12-15T17:05:31.180Z"},{"_id":"6b21735b04462c69c47e9628","name":"Meera Krishnan","bloodGroup":"O-","city":"Chennai","donationsCount":5,"available":true,"__v":0,"createdAt":"2026-12-15T17:05:31.182Z","updatedAt":"2026-12-15T17:05:31.182Z"}],"pagination":{"total":10,"page":1,"limit":5,"totalPages":2}}
+
+--- GET /api/donors?bloodGroup=O+&sortBy=donationsCount&order=desc ---
+{"success":true,"data":[{"_id":"6b21735b04462c69c47e962d","name":"Nithya Devi","bloodGroup":"O+","city":"Madurai","donationsCount":9,"available":true,"__v":0,"createdAt":"2026-12-15T17:05:31.182Z","updatedAt":"2026-12-15T17:05:31.182Z"},{"_id":"6b21735b04462c69c47e962a","name":"Ananya Verma","bloodGroup":"O+","city":"Chennai","donationsCount":7,"available":true,"__v":0,"createdAt":"2026-12-15T17:05:31.182Z","updatedAt":"2026-12-15T17:05:31.182Z"},{"_id":"6b21735b04462c69c47e9625","name":"Arjun Kumar","bloodGroup":"O+","city":"Chennai","donationsCount":6,"available":true,"__v":0,"createdAt":"2026-12-15T17:05:31.180Z","updatedAt":"2026-12-15T17:05:31.180Z"}],"pagination":{"total":3,"page":1,"limit":5,"totalPages":1}}
+
+--- Browser Filtered View Text ---
+Experiment 09 • Advanced MongoDB Operations
+Aggregation Analytics by Blood Group
+O+
+Donors: 3 (3 avail)
+Total Donations: 22
+A+
+Donors: 2 (2 avail)
+Total Donations: 5
+A-
+Donors: 1 (0 avail)
+Total Donations: 3
+AB+
+Donors: 1 (1 avail)
+Total Donations: 2
+B+
+Donors: 1 (0 avail)
+Total Donations: 8
+B-
+Donors: 1 (1 avail)
+Total Donations: 4
+O-
+Donors: 1 (1 avail)
+Total Donations: 5
+Filter, Search, Sort, Paginate, Update & Delete
+All Blood Groups
+O+
+O-
+A+
+A-
+B+
+B-
+AB+
+AB-
+All Status
+Available Only
+Unavailable Only
+Sort by Donations
+Sort by Name
+Sort by City
+Descending
+Ascending
+NAME	BLOOD GROUP	CITY	DONATIONS	STATUS	ACTIONS (UPDATE / DELETE)
+Ananya Verma	O+	Chennai	7	Available	Toggle StatusDelete
+Arjun Kumar	O+	Chennai	6	Available	Toggle StatusDelete
+Meera Krishnan	O-	Chennai	5	Available	Toggle StatusDelete
+Harishankar M	A+	Chennai	1	Available	Toggle StatusDelete
+Showing page 1 of 1 (Total matching: 4)
+PreviousNext

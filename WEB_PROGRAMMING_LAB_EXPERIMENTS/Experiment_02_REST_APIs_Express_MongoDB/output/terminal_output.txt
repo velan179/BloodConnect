@@ -1,0 +1,111 @@
+=== Experiment 02: REST APIs with Express.js & MongoDB ===
+Commands Executed:
+  Terminal 1: npm run dev
+  Terminal 2: npm run test:api
+
+--- Server Console Output ---
+getPath: MongoMemoryServer: Possible version conflict
+  SystemBinary version: "8.2.6"
+  Requested version:    "7.0.24"
+
+  Using SystemBinary!
+[MongoDB] Connected (In-Memory MongoDB): test
+[Express] REST API Server running at http://localhost:5002
+
+--- API CRUD Test Output (node scripts/testCrud.js) ---
+=== Experiment 02: REST API CRUD Verification ===
+
+1. GET /api/donors -> Status 200
+{
+  "success": true,
+  "count": 2,
+  "data": [
+    {
+      "_id": "6b217274eb1e21ad26b5cba4",
+      "name": "Priya Nair",
+      "bloodGroup": "A+",
+      "city": "Coimbatore",
+      "phone": "9123456780",
+      "available": true,
+      "createdAt": "2026-12-15T17:01:40.830Z",
+      "updatedAt": "2026-12-15T17:01:40.830Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b217274eb1e21ad26b5cba3",
+      "name": "Arjun Kumar",
+      "bloodGroup": "O+",
+      "city": "Chennai",
+      "phone": "9876543210",
+      "available": true,
+      "createdAt": "2026-12-15T17:01:40.829Z",
+      "updatedAt": "2026-12-15T17:01:40.829Z",
+      "__v": 0
+    }
+  ]
+}
+
+2. POST /api/donors -> Status 201
+{
+  "success": true,
+  "message": "Donor created successfully",
+  "data": {
+    "name": "Karthik Rajan",
+    "bloodGroup": "B+",
+    "city": "Madurai",
+    "phone": "9988776655",
+    "available": true,
+    "_id": "6b217275eb1e21ad26b5cba9",
+    "createdAt": "2026-12-15T17:01:41.739Z",
+    "updatedAt": "2026-12-15T17:01:41.739Z",
+    "__v": 0
+  }
+}
+
+3. GET /api/donors/6b217275eb1e21ad26b5cba9 -> Status 200
+{
+  "success": true,
+  "data": {
+    "_id": "6b217275eb1e21ad26b5cba9",
+    "name": "Karthik Rajan",
+    "bloodGroup": "B+",
+    "city": "Madurai",
+    "phone": "9988776655",
+    "available": true,
+    "createdAt": "2026-12-15T17:01:41.739Z",
+    "updatedAt": "2026-12-15T17:01:41.739Z",
+    "__v": 0
+  }
+}
+
+4. PUT /api/donors/6b217275eb1e21ad26b5cba9 -> Status 200
+{
+  "success": true,
+  "message": "Donor updated successfully",
+  "data": {
+    "_id": "6b217275eb1e21ad26b5cba9",
+    "name": "Karthik Rajan",
+    "bloodGroup": "B+",
+    "city": "Trichy",
+    "phone": "9988776655",
+    "available": false,
+    "createdAt": "2026-12-15T17:01:41.739Z",
+    "updatedAt": "2026-12-15T17:01:41.764Z",
+    "__v": 0
+  }
+}
+
+5. DELETE /api/donors/6b217275eb1e21ad26b5cba9 -> Status 200
+{
+  "success": true,
+  "message": "Donor deleted successfully",
+  "data": {
+    "id": "6b217275eb1e21ad26b5cba9"
+  }
+}
+
+6. GET deleted donor -> Status 404
+{
+  "success": false,
+  "message": "Donor not found"
+}

@@ -1,0 +1,40 @@
+{
+  "info": {
+    "name": "Experiment 02 - Blood Donor REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get All Donors",
+      "request": { "method": "GET", "url": "http://localhost:5002/api/donors" }
+    },
+    {
+      "name": "Create Donor",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Karthik Rajan\",\n  \"bloodGroup\": \"B+\",\n  \"city\": \"Madurai\",\n  \"phone\": \"9988776655\",\n  \"available\": true\n}"
+        },
+        "url": "http://localhost:5002/api/donors"
+      }
+    },
+    {
+      "name": "Update Donor",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"city\": \"Trichy\",\n  \"available\": false\n}"
+        },
+        "url": "http://localhost:5002/api/donors/{{donorId}}"
+      }
+    },
+    {
+      "name": "Delete Donor",
+      "request": { "method": "DELETE", "url": "http://localhost:5002/api/donors/{{donorId}}" }
+    }
+  ]
+}
